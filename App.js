@@ -1,59 +1,91 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ScrollView, Image, Pressable, Button, Alert } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Image, Button, Alert, TextInput, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
     <SafeAreaView style={{ flex: 1, alignItems: 'center' }}>
-      <ScrollView style={{ flex: 1, width: '100%', height: '100%' }}>
+      <ScrollView style={{ flex: 1, width: '100%' }}>
         <View style={styles.container}>
           <StatusBar style="auto" />
-          <Text>View dentro da view principal</Text>
-          <View style={{ width: '97%', height: 50, backgroundColor: '#84DD13' }}></View>
 
-          <Image source={{ uri: "https://picsum.photos/200/300" }} style={{ width: '97%', height: '200', marginTop: 5, marginBottom: 5 }}></Image>
+          <Image
+            source={{ uri: "https://image2url.com/r2/default/images/1773419985997-cfac1509-cdab-4cbb-a152-87d71a316341.png" }}
+            style={{ width: '97%', height: 200, marginVertical: 5 }}
+          />
 
-          <Pressable style={({ pressed }) => [
-            {
-              backgroundColor: pressed ? 'red' : 'gray'
-            },
-            styles.button
-          ]}>
-            <Text>Pressione para mudar de cor</Text>
+          <Text style={styles.titulo}>Cadastro de usuário</Text>
+
+          <Text style={styles.campo}>  Nome</Text>
+          <TextInput placeholder='Digite seu nome' style={styles.input} />
+
+          <Text style={styles.campo}>  Email</Text>
+          <TextInput placeholder='Digite seu email' style={styles.input} keyboardType='email-address' />
+
+          <Text style={styles.campo}>  Telefone</Text>
+          <TextInput placeholder='Digite seu telefone' style={styles.input} keyboardType='phone-pad' />
+
+          <Text style={styles.campo}>  Nascimento</Text>
+          <TextInput placeholder='Digite sua data de nascimento' style={styles.input} />
+
+          <Pressable
+            style={styles.botao}
+            onPress={() => Alert.alert('Sucesso', 'O registro foi salvo com sucesso!')}
+          >
+            <Text style={styles.textBotao}>Salvar</Text>
           </Pressable>
-
-          <Button title='Alert' color='#84dd13' onPress={() => Alert.alert('Mensagem', 'Esta é a mensagem do alert', [
-            {
-              text:'OK',
-              onPress:() => console.log('Botão OK pressionado')
-            }, {
-              text: 'Cancelar',
-              onPress:() => console.log('Botão cancelar pressionado')
-            }
-          ])} />
-
-
         </View>
-      </ScrollView >
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  titulo: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 30,
+    textAlign: 'center',
+    color: '#000000'
+  },
   container: {
-    flex: 1,
+    // Estilo do Card
     backgroundColor: '#fff',
-    alignItems: 'center',
-    // justifyContent: 'center',
+    padding: 20,
+    borderRadius: 10,
+    borderWidth: 1, // Borda ao redor          
+    borderColor: '#c6c6c6',
+    alignSelf: 'center',
+    width: '90%', // Centralizado na tela            
+    // Sombra (iOS e Android)
+    elevation: 5,
+    margin: '20%',
   },
-  button: {
-    marginTop: 5,
+  input: {
+    width: '95%', // 95% da largura do card            
+    alignSelf: 'center', // Centralizado     
+    borderWidth: 1,
+    borderColor: '#d9d9d9',
+    marginBottom: 15,
+    padding: 10,
     borderRadius: 5,
-    padding: 5,
-    width: '97%',
-    height: 45,
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 5
   },
+  botao: { // Estilo para o Pressable                   
+    backgroundColor: '#003bd0',
+    padding: 15,
+    borderRadius: 15,
+    alignItems: 'center',
+    width: '95%',
+    alignSelf: 'center'
+  },
+  campo: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000000'
+  },
+    textBotao: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
+  }
 });
